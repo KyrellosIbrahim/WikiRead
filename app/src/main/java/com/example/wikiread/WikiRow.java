@@ -11,6 +11,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.TextView;
 
 public class WikiRow extends Fragment {
 
@@ -22,6 +24,8 @@ public class WikiRow extends Fragment {
     private String wikiName;
     private String wikiUrl;
     private WebView wv;
+    private Button backButton;
+    private TextView tv;
 
     public WikiRow() {
         // Required empty constructor
@@ -53,7 +57,14 @@ public class WikiRow extends Fragment {
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.webview_wiki, container, false);
 
+        backButton = view.findViewById(R.id.button_back);
+        tv = view.findViewById(R.id.textview_wiki_title);
         wv = view.findViewById(R.id.webview_wiki);
+
+        backButton.setOnClickListener(v -> {
+            getParentFragmentManager().popBackStack();
+        });
+
         wv.getSettings().setJavaScriptEnabled(true);
         wv.setWebViewClient(new WebViewClient());
         wv.loadUrl(wikiUrl);
