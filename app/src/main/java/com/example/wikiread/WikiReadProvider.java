@@ -17,7 +17,7 @@ public class WikiReadProvider extends ContentProvider {
     public final static String COL_HAS_READ = "has_read";
     public final static String CONTENT_URI = "content://com.example.wikiread.provider";
     public final static String SQL_CREATE_TABLE = "CREATE TABLE " + TABLE_NAME + " (" +
-            "_ID INTEGER PRIMARY KEY," +
+            "_id INTEGER PRIMARY KEY," +
             COL_NAME + " TEXT," +
             COL_URL + " TEXT," +
             COL_DATE_ADDED + " TEXT," +
